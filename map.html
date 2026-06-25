@@ -1,0 +1,120 @@
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RainSafe Bogor - Map</title>
+
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  />
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">RainSafe Bogor</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="map.html" class="active">Map</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section class="page-title">
+      <h1>Peta Area Rawan Banjir</h1>
+      <p>
+        Halaman ini menampilkan contoh visualisasi peta sederhana untuk project RainSafe Bogor.
+      </p>
+    </section>
+
+   <section class="map-container">
+  <div id="map" class="map-box"></div>
+
+  <div class="legend">
+    <h3>Legenda</h3>
+    <ul>
+      <li><span class="red"></span> Prioritas Tinggi</li>
+      <li><span class="yellow"></span> Prioritas Sedang</li>
+      <li><span class="green"></span> Prioritas Rendah</li>
+    </ul>
+  </div>
+</section>
+
+    <section class="card">
+      <h2>Informasi Area</h2>
+      <table>
+        <tr>
+          <th>Area</th>
+          <th>Level Risiko</th>
+          <th>Fasilitas Terdampak</th>
+        </tr>
+        <tr>
+          <td>Bogor Tengah</td>
+          <td><mark>Tinggi</mark></td>
+          <td>Sekolah, Jalan Utama, Pasar</td>
+        </tr>
+        <tr>
+          <td>Bogor Barat</td>
+          <td>Sedang</td>
+          <td>Permukiman, Tempat Ibadah</td>
+        </tr>
+        <tr>
+          <td>Bogor Utara</td>
+          <td>Rendah</td>
+          <td>Jalan Lokal</td>
+        </tr>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 RainSafe Bogor | WebGIS Development Project</p>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+  var map = L.map('map').setView([-6.5971, 106.8060], 13);
+
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors'
+  }).addTo(map);
+
+  var areaTinggi = L.divIcon({
+    className: 'map-label marker-red',
+    html: 'Area Tinggi',
+    iconSize: [160, 60],
+    iconAnchor: [80, 30]
+  });
+
+  var areaSedang = L.divIcon({
+    className: 'map-label marker-yellow',
+    html: 'Area Sedang',
+    iconSize: [170, 60],
+    iconAnchor: [85, 30]
+  });
+
+  var areaRendah = L.divIcon({
+    className: 'map-label marker-green',
+    html: 'Area Rendah',
+    iconSize: [170, 60],
+    iconAnchor: [85, 30]
+  });
+
+  L.marker([-6.5895, 106.8005], { icon: areaTinggi })
+    .addTo(map)
+    .bindPopup('<b>Area Tinggi</b><br>Bogor Tengah<br>Prioritas pemantauan banjir tinggi.');
+
+  L.marker([-6.6040, 106.8205], { icon: areaSedang })
+    .addTo(map)
+    .bindPopup('<b>Area Sedang</b><br>Bogor Timur<br>Area perlu perhatian saat hujan tinggi.');
+
+  L.marker([-6.6100, 106.7850], { icon: areaRendah })
+    .addTo(map)
+    .bindPopup('<b>Area Rendah</b><br>Bogor Barat<br>Potensi dampak relatif rendah.');
+</script>
+
+</body>
+</html>
